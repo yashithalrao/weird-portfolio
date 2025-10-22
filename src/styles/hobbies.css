@@ -1,0 +1,178 @@
+/* src/styles/hobbies.css */
+
+/* Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Fraunces:wght@700&display=swap');
+
+.hobbies-section {
+  padding: 28px 18px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.00));
+}
+.hobbies-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  color: #0b1020;
+  font-family: 'Inter', system-ui, Arial, sans-serif;
+}
+
+.hobbies-header {
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  margin-bottom: 12px;
+}
+.hobbies-header h3 { margin:0; font-size:20px; font-weight:800; }
+.hobbies-sub { color:#6b7280; font-weight:600; font-size:13px; }
+
+/* grid */
+.hobbies-grid {
+  display:grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 18px;
+  align-items:stretch;
+}
+
+/* card */
+.hobby-card {
+  background: linear-gradient(180deg,#fff,#fbfbff);
+  border-radius: 12px;
+  padding: 12px;
+  box-shadow: 0 18px 40px rgba(12,14,20,0.04);
+  border: 1px solid rgba(8,10,12,0.03);
+  display:flex;
+  gap:12px;
+  align-items:flex-start;
+  transition: transform 220ms cubic-bezier(.2,.9,.2,1);
+  will-change: transform;
+}
+
+/* make rotation revert on hover (so hovered card straightens up) */
+.hobby-card:hover {
+  transform: rotate(0deg) scale(1.03);
+  z-index: 10;
+}
+
+/* image button */
+.hobby-media {
+  width: 110px;
+  height: 110px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: none;
+  padding: 0;
+  background: transparent;
+  display:block;
+  position:relative;
+  flex-shrink: 0;
+  cursor: pointer;
+  box-shadow: 0 10px 30px rgba(10,10,20,0.06);
+}
+.hobby-media img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+  transition: transform 260ms ease, filter 260ms ease;
+  transform-origin: center;
+}
+/* slight tilt & zoom on hover; glitch overlay appears */
+.hobby-media:hover img {
+  transform: scale(1.06) rotate(-2deg);
+  filter: saturate(1.06) contrast(1.03);
+}
+
+/* glitch overlay - uses pseudo random shifting */
+.hobby-glitch {
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  mix-blend-mode: screen;
+  opacity: 0;
+}
+.hobby-media:hover .hobby-glitch {
+  opacity: 1;
+  animation: glitchFrames 620ms steps(6, end) infinite;
+}
+
+/* small lines for glitch effect */
+@keyframes glitchFrames {
+  0% { clip-path: inset(0 0 80% 0); transform: translateX(-2px); }
+  10% { clip-path: inset(10% 0 60% 0); transform: translateX(2px); }
+  20% { clip-path: inset(20% 0 40% 0); transform: translateX(-3px); }
+  40% { clip-path: inset(10% 0 50% 0); transform: translateX(1px); }
+  60% { clip-path: inset(0 0 60% 0); transform: translateX(-1px); }
+  80% { clip-path: inset(30% 0 30% 0); transform: translateX(3px); }
+  100% { clip-path: inset(0 0 80% 0); transform: translateX(0); }
+}
+
+/* body text */
+.hobby-body { flex:1; display:flex; flex-direction:column; gap:6px; justify-content:center; }
+.hobby-title { margin:0; font-size:16px; font-weight:800; }
+.hobby-caption { margin:0; font-size:13px; color:#6b7280; }
+
+/* note */
+.hobbies-note { margin-top:10px; color:#7b8791; font-size:13px; }
+
+/* modal */
+.hobby-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding: 20px;
+}
+.hobby-modal-backdrop {
+  position:absolute;
+  inset:0;
+  background: rgba(6,8,12,0.55);
+  backdrop-filter: blur(4px);
+}
+.hobby-modal-content {
+  position:relative;
+  z-index: 10;
+  width: min(900px, calc(100% - 48px));
+  background: linear-gradient(180deg,#fff,#fafafb);
+  border-radius: 12px;
+  padding: 18px;
+  box-shadow: 0 30px 100px rgba(6,8,20,0.6);
+  display:flex;
+  gap:18px;
+  align-items:center;
+}
+.hobby-modal-close {
+  position:absolute;
+  right:12px;
+  top:12px;
+  border:none;
+  background:transparent;
+  font-size:18px;
+  cursor:pointer;
+}
+.hobby-modal-imgwrap {
+  width: 360px;
+  height: 360px;
+  border-radius: 10px;
+  overflow:hidden;
+  flex-shrink:0;
+  box-shadow: 0 12px 40px rgba(12,14,20,0.12);
+}
+.hobby-modal-imgwrap img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+
+/* modal meta */
+.hobby-modal-meta { flex:1; display:flex; flex-direction:column; gap:10px; }
+.hobby-modal-meta h3 { margin:0; font-size:20px; font-weight:900; }
+.hobby-modal-meta p { margin:0; color:#4b5563; font-size:15px; }
+
+/* responsive adjustments */
+@media (max-width: 880px) {
+  .hobbies-grid { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+  .hobby-media { width: 100px; height:100px; }
+  .hobby-modal-content { flex-direction:column; padding:12px; width: calc(100% - 32px); }
+  .hobby-modal-imgwrap { width: 100%; height: clamp(180px, 40vh, 360px); }
+}

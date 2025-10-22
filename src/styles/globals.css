@@ -1,0 +1,58 @@
+/* src/styles/globals.css */
+:root{
+  --bg: #1f2040;
+  --accent: #8ecae6;
+  --muted: #cbd5e1;
+}
+
+/* resets */
+*{box-sizing:border-box}
+html,body,#root{height:100%;margin:0;background:var(--bg);color:#fff;font-family:Inter,system-ui,Arial}
+.app-root{min-height:100vh;position:relative;overflow-x:hidden}
+
+/* Intro layout */
+.intro-root{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:18px;
+  padding:28px;
+  height:100vh;
+  width:100%;
+  position:relative;
+  background: linear-gradient(180deg, #5d5bd6 0%, #7b6ef0 100%);
+}
+
+/* caption */
+.intro-caption{
+  text-align:center;
+  margin-top: 6px;
+  color: #f7f7f7;
+}
+.click-text{
+  font-weight:700;
+  letter-spacing:1px;
+  text-transform:uppercase;
+  margin-bottom:6px;
+}
+.loading-line{
+  opacity:0.85;
+  font-size:13px;
+}
+.intro-fallback{height:60vh;display:flex;align-items:center;justify-content:center;color:#111}
+
+/* small nav (shows after reveal) */
+.global-nav{
+  position:fixed;top:14px;right:20px;z-index:40;
+  display:flex;gap:12px;padding:8px 12px;background:rgba(255,255,255,0.06);backdrop-filter:blur(6px);border-radius:8px;
+}
+.global-nav a{color:#fff;text-decoration:none;font-weight:600}
+
+/* Labubu scene container sizing tweak */
+.labubu-scene canvas{border-radius:12px;display:block;margin:0 auto;}
+
+/* About placeholder style for when we navigate */
+.about-root{
+  min-height:60vh; padding:40px; background:#fff;color:#111;
+}

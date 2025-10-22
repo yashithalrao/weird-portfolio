@@ -1,0 +1,92 @@
+/* src/styles/skills-runner.css */
+
+.sr-container {
+  max-width: 1100px;
+  margin: 18px auto 28px;
+  padding: 12px;
+  font-family: Inter, system-ui, Arial;
+  color: #0b1020;
+}
+
+.sr-game {
+  background: linear-gradient(180deg, #fff, #fbfbff);
+  border-radius: 12px;
+  padding: 12px;
+  box-shadow: 0 12px 36px rgba(15,20,40,0.05);
+  position: relative;
+  overflow: hidden;
+}
+
+.sr-canvas {
+  display: block;
+  width: 100%;
+  height: 140px; /* CSS height matches JS constant CANVAS_HEIGHT */
+  border-radius: 8px;
+  touch-action: manipulation;
+}
+
+.sr-controls {
+  display:flex;
+  gap:12px;
+  align-items:center;
+  margin-top:10px;
+}
+
+.sr-btn {
+  background: linear-gradient(180deg,#7b6ef0,#6a5dea);
+  color: #fff;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-weight: 700;
+}
+.sr-progress {
+  margin-left: auto;
+  color: #6b7280;
+  font-weight:700;
+}
+.sr-score { color:#6b7280; font-weight:800; }
+
+/* revealed grid */
+.sr-reveals {
+  margin-top:14px;
+}
+.sr-reveals h4 { margin: 8px 0; font-size:16px; font-weight:800; }
+
+.sr-grid {
+  display:grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-top:8px;
+}
+.sr-card {
+  display:flex;
+  gap:12px;
+  align-items:center;
+  padding:12px;
+  border-radius:10px;
+  background:#fff;
+  box-shadow: 0 8px 22px rgba(12,14,20,0.04);
+  border: 1px solid rgba(10,10,10,0.02);
+}
+.sr-card.locked { opacity: 0.48; filter: blur(0px); }
+
+.sr-chip {
+  width:44px;
+  height:44px;
+  border-radius:8px;
+  background: linear-gradient(180deg,#7b6ef0,#6a5dea);
+  color:#fff;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:900;
+  font-size:14px;
+}
+.sr-card.locked .sr-chip { background: linear-gradient(180deg,#eee,#f6f6f6); color:#999; }
+
+.sr-info .sr-title { font-weight:800; font-size:14px; }
+.sr-info .sr-sub { color:#6b7280; font-size:13px; margin-top:4px; }
+
+.sr-complete { margin-top:12px; padding:10px; background:linear-gradient(90deg,#d7fbe6,#e9f7ff); border-radius:8px; font-weight:700; color:#0b662f; text-align:center; }

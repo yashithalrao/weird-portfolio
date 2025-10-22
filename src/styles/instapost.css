@@ -1,0 +1,280 @@
+/* -------- GLOBAL FEED LAYOUT -------- */
+.insta-feed {
+  scroll-snap-type: y mandatory;
+  -webkit-overflow-scrolling: touch;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 60px;
+  padding: 60px 12px 120px;
+  background: #fafafa;
+}
+
+/* -------- INDIVIDUAL POST CARD -------- */
+.insta-post-root {
+  scroll-snap-align: center;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  transition: transform 0.4s ease, opacity 0.4s ease;
+}
+
+.insta-post-root.in-view {
+  transform: scale(1.01);
+  opacity: 1;
+}
+
+/* Post container mimics IG post bubble */
+.insta-post-card {
+  width: min(600px, 96%);
+  background: #fff;
+  border: 1px solid #dbdbdb;
+  border-radius: 12px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  font-family: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+/* -------- TOPBAR / PROFILE ROW -------- */
+.insta-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  background: linear-gradient(to bottom, #ffffff, #f9f9f9);
+}
+
+.insta-profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.insta-ring {
+  background: conic-gradient(#fd1d1d, #fcb045, #833ab4, #fd1d1d);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.insta-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #fff;
+  padding: 2px;
+}
+
+.insta-handle {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.insta-time {
+  font-size: 12px;
+  color: #8e8e8e;
+}
+
+.insta-actions .insta-action {
+  border: none;
+  background: transparent;
+  font-size: 22px;
+  cursor: pointer;
+  color: #333;
+}
+
+/* -------- CONTENT BODY -------- */
+.insta-content {
+  background: #fff;
+  padding: 0;
+  border-top: 1px solid #efefef;
+}
+
+.insta-content-inner {
+  opacity: 0;
+  transform: translateY(15px);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.insta-content-inner.reveal {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* -------- FOOTER / REACTIONS -------- */
+.insta-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 14px 14px;
+}
+
+.insta-footer-left {
+  display: flex;
+  gap: 12px;
+}
+
+.react-btn {
+  background: transparent;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  color: #262626;
+  transition: transform 0.2s ease;
+}
+
+.react-btn:hover {
+  transform: scale(1.2);
+}
+
+.insta-caption {
+  font-size: 14px;
+  color: #737373;
+  line-height: 1.4;
+}
+
+/* Optional subtle divider */
+.insta-footer::before {
+  content: "";
+  display: block;
+  height: 1px;
+  background: #efefef;
+  margin-bottom: 8px;
+}
+
+/* -------- DESKTOP HOVER EFFECT -------- */
+@media (hover: hover) and (pointer: fine) {
+  .insta-post-card:hover {
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+    transform: translateY(-3px);
+  }
+}
+
+/* -------- MOBILE OPTIMIZATION -------- */
+@media (max-width: 640px) {
+  .insta-post-card {
+    border-radius: 0;
+    border-left: none;
+    border-right: none;
+  }
+
+  .insta-feed {
+    gap: 40px;
+    padding: 40px 0;
+  }
+
+  .insta-ring {
+    width: 40px;
+    height: 40px;
+  }
+
+  .insta-avatar {
+    width: 34px;
+    height: 34px;
+  }
+}
+
+/* -------- AESTHETIC TWEAKS -------- */
+.insta-feed::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(
+    circle at top,
+    rgba(255, 255, 255, 0.15),
+    transparent 80%
+  );
+  pointer-events: none;
+  z-index: -1;
+}
+
+
+/* ---------- Insta feed full-bleed band + nicer card sizing ---------- */
+
+/* Full-bleed band that holds the centered insta-feed */
+.insta-feed-band {
+  width: 100%;
+  background: linear-gradient(180deg, #f6f7fb 0%, #eef2ff 100%); /* pale-blue band — tweak as needed */
+  padding: 38px 0 80px; /* top & bottom space for breathing room */
+  display: flex;
+  justify-content: center;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.6);
+}
+
+/* Keep insta-feed centered inside the band */
+.insta-feed {
+  width: 100%;
+  max-width: 1300px;      /* maximum page width — increases horizontal breathing */
+  padding: 28px 28px;     /* inner padding */
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+  scroll-snap-type: y mandatory;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Post snap container — center card and add vertical spacing */
+.insta-post-root {
+  scroll-snap-align: center;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  transition: transform 0.32s ease, opacity 0.32s ease;
+}
+
+/* Slight scale when in view */
+.insta-post-root.in-view { transform: translateY(-6px) scale(1.01); }
+
+/* Card styling — bigger max width so it's not narrow on wide screens */
+.insta-post-card {
+  width: min(980px, 100%);   /* allow card to grow up to 980px on wide screens */
+  background: #fff;
+  border: 1px solid #e6e7ee;
+  border-radius: 14px;
+  box-shadow: 0 10px 30px rgba(11, 14, 35, 0.06);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  font-family: "Inter", system-ui, Arial, sans-serif;
+}
+
+/* topbar stays the same but slightly larger spacing */
+.insta-topbar { padding: 14px 18px; }
+.insta-content { padding: 18px 22px; }
+
+/* Make hero/content layout feel spacious on wide screens:
+   If your content is a side-by-side hero (photo + text), allow it to use a two-column grid here.
+   The component inside remains unchanged, but this CSS gives it room.
+*/
+.insta-content-inner.reveal {
+  display: block;
+  transform: translateY(0);
+  opacity: 1;
+  transition: opacity 0.36s ease, transform 0.36s cubic-bezier(.2,.9,.2,1);
+}
+
+/* footer spacing */
+.insta-footer { padding: 12px 18px 16px; }
+
+/* responsive: smaller screens keep card full width and remove extra side padding */
+@media (max-width: 980px) {
+  .insta-feed { padding: 20px; max-width: 980px; }
+  .insta-post-card { width: 100%; border-radius: 12px; }
+  .insta-content { padding: 14px; }
+}
+
+@media (max-width: 640px) {
+  .insta-feed-band { padding: 18px 0 48px; }
+  .insta-feed { gap: 28px; padding: 12px; }
+  .insta-post-card { border-radius: 0; }
+}
+
